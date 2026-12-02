@@ -1,0 +1,9 @@
+{
+  "name": "dsa-capstone-group-64",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Group 64 Capstone Project",
+  "scripts": {
+    "test": "node --test"
+  }
+}
