@@ -4,10 +4,16 @@ import { DomainError } from '../src/domain/errors.js';
 import {
   addTier,
   bookTickets,
+  cancelBooking,
   createEvent,
   createStore,
+  findBookingByReference,
+  getAvailability,
+  joinWaitlist,
+  offerNextOnWaitlist,
   listEventSummaries,
   publishEvent,
+  seatsLeft,
   unpublishEvent,
 } from '../src/domain/inventory.js';
 
@@ -124,6 +130,100 @@ describe('events, tiers, publishing, and booking', () => {
     assert.throws(
       () => bookTickets(store, tier.id, { attendeeId: 'attendee-1', quantity: 2 }),
       codeIs('SOLD_OUT'),
+    );
+    assert.equal(tier.sold, 0);
+    assert.equal(store.bookings.size, 0);
+  });
+});
+
+describe('booking cancellation, availability, and waitlists', () => {
+  function publishedInventory(capacity = 3) {
+    const store = createStore();
+    const event = createDraft(store);
+    const tier = addTier(store, event.id, {
+      name: 'General',
+      priceCents: 2500,
+      capacity,
+    });
+    publishEvent(store, event.id);
+    return { store, event, tier };
+  }
+
+  it('does not mutate inventory when a booking exceeds available seats', () => {
+    const { store, tier } = publishedInventory();
+    const before = {
+      sold: tier.sold,
+      bookings: store.bookings.size,
+      references: store.bookingsByReference.size,
+    };
+    assert.throws(
+      () => bookTickets(store, tier.id, 'user-1', 4),
+      (error) => error instanceof DomainError
+        && error.code === 'SOLD_OUT'
+        && error.details.seatsLeft === 3,
+    );
+    assert.deepEqual({
+      sold: tier.sold,
+      bookings: store.bookings.size,
+      references: store.bookingsByReference.size,
+    }, before);
+  });
+
+  it('books exactly the remaining seats and reports per-tier availability', () => {
+    const { store, event, tier } = publishedInventory(2);
+    const booking = bookTickets(store, tier.id, 'user-1', 2);
+    assert.equal(seatsLeft(store, tier.id), 0);
+    assert.deepEqual(getAvailability(store, event.id), [{
+      tierId: tier.id,
+      name: 'General',
+      capacity: 2,
+      sold: 2,
+      seatsLeft: 0,
+      soldOut: true,
+    }]);
+    assert.equal(findBookingByReference(store, booking.reference), booking);
+  });
+
+  it('cancels once, rejects a second cancellation, and preserves inventory', () => {
+    const { store, tier } = publishedInventory();
+    const booking = bookTickets(store, tier.id, 'user-1', 2);
+    cancelBooking(store, booking.reference);
+    assert.equal(tier.sold, 0);
+    assert.throws(
+      () => cancelBooking(store, booking.reference),
+      codeIs('INVALID_STATE'),
+    );
+    assert.equal(tier.sold, 0);
+  });
+
+  it('rejects unknown booking references', () => {
+    const { store } = publishedInventory();
+    assert.equal(findBookingByReference(store, 'missing'), undefined);
+    assert.throws(() => cancelBooking(store, 'missing'), codeIs('NOT_FOUND'));
+  });
+
+  it('allows waitlist joining only when the requested quantity cannot be booked', () => {
+    const { store, tier } = publishedInventory(2);
+    assert.throws(
+      () => joinWaitlist(store, tier.id, 'user-1', 1),
+      codeIs('NOT_SOLD_OUT'),
+    );
+    const booking = bookTickets(store, tier.id, 'user-2', 2);
+    joinWaitlist(store, tier.id, 'user-1', 2);
+    joinWaitlist(store, tier.id, 'user-3', 1);
+    assert.equal(offerNextOnWaitlist(store, tier.id), undefined);
+    cancelBooking(store, booking.reference);
+    assert.equal(offerNextOnWaitlist(store, tier.id).userId, 'user-1');
+    assert.equal(offerNextOnWaitlist(store, tier.id).userId, 'user-3');
+  });
+
+  it('does not book a draft event', () => {
+    const store = createStore();
+    const event = createDraft(store);
+    const tier = addTier(store, event.id, { name: 'General', priceCents: 100, capacity: 1 });
+    assert.throws(
+      () => bookTickets(store, tier.id, 'user-1', 1),
+      codeIs('INVALID_STATE'),
     );
     assert.equal(tier.sold, 0);
     assert.equal(store.bookings.size, 0);
