@@ -3,6 +3,13 @@
 Every time you give an AI tool a significant prompt, add an entry. Three lines each.
 "Nothing was wrong" is allowed, but it is rarely true. Your instructor will read this.
 
+## Build 1
+
+### Prompt 1: Event ticketing domain logic and booking
+- **What I asked:** Implement Pair 1's event, ticket inventory, booking, cancellation, availability, FIFO waitlist, demo, benchmark, and tests.
+- **What came back:** [PLACEHOLDER: fill in what came back.]
+- **What was wrong (or "nothing"):** [PLACEHOLDER: fill in what was wrong, or write "nothing".]
+
 ## Build 2
 
 ### Prompt 1: Build 2 prompt (docs/build-2.md)
