@@ -13,6 +13,13 @@ The project will be developed collaboratively by eight group members using the n
 - All contributions must be tested and documented.
 - Development must follow the agreed GitHub branching workflow.
 
+## Build 3
+
+`docs/architecture.md` explains how the parts of the app fit together.
+It has a layers diagram, a data model diagram and a booking life cycle diagram.
+The booking state machine, router and server were already in the project.
+The server's `GET /health` route answers `{"status":"ok"}`.
+
 ## Build 5
 
 Event and booking data now use SQLite.
