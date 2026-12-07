@@ -13,6 +13,7 @@ import { createClock } from './lib/clock.js';
 import { createWaitlistService } from './services/waitlistService.js';
 import { createSeatService } from './services/seatService.js';
 import { createMaintenanceJob } from './jobs/maintenance.js';
+import { createCheckinService } from './services/checkinService.js';
 
 // The one place where the layers are wired together. Tests call this too, and
 // can pass in their own repository or payment gateway. With no repository, it
@@ -31,9 +32,10 @@ export function createTicketingServer({
   const waitlistService = createWaitlistService({repository,clock,offerDurationMs});
   const seatService = createSeatService({repository,waitlistService});
   const bookingService = createBookingService({ repository, paymentGateway, now, seatService, holdDurationMs });
+  const checkinService = createCheckinService({ repository, now });
   const authService = createAuthService({ repository, authSecret });
   const maintenance = createMaintenanceJob({repository,seatService,waitlistService,clock,holdDurationMs});
-  const router = registerApiRoutes(new Router(), { eventService, bookingService, waitlistService, authService, authSecret, now });
+  const router = registerApiRoutes(new Router(), { eventService, bookingService, waitlistService, authService, checkinService, authSecret, now });
   const server = createAppServer({ router });
   server.runMaintenance = maintenance;
   return server;

@@ -24,7 +24,7 @@ function searchCriteria(query) {
   };
 }
 
-export function registerApiRoutes(router, { eventService, bookingService, waitlistService, authService, authSecret, now }) {
+export function registerApiRoutes(router, { eventService, bookingService, waitlistService, authService, checkinService, authSecret, now }) {
   const { optionalUser, requireUser, requireRole } = createGuards({ authSecret, now });
 
   router.get('/openapi.json', () => ({ status: 200, body: openApiDocument }));
@@ -35,6 +35,14 @@ export function registerApiRoutes(router, { eventService, bookingService, waitli
   router.get('/api/auth/me', async ({ request }) => ({
     status: 200,
     body: await authService.me(requireUser(request).id),
+  }));
+
+  router.post('/api/checkin', async ({ request, body }) => ({
+    status: 200,
+    body: await checkinService.scan({
+      ...body,
+      staffId: requireRole(request, 'staff').id,
+    }),
   }));
 
   // --- Events: organizers write, everyone reads ---

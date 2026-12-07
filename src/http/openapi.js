@@ -102,6 +102,23 @@ export const openApiDocument = {
         responses: { 200: { description: 'The logged-in user.', ...json(ref('User')) }, 401: errors.unauthenticated },
       },
     },
+    '/api/checkin': {
+      post: {
+        tags: ['Bookings'],
+        summary: 'Check in a ticket',
+        description: 'Staff can check in a paid ticket once, only at the event named in the request. The booking state change is atomic.',
+        operationId: 'checkInTicket',
+        security: asUser,
+        requestBody: { required: true, ...json(ref('CheckInRequest')) },
+        responses: {
+          200: { description: 'The booking is checked in.', ...json(ref('Booking')) },
+          400: errorResponse('The ticket token is invalid.', ['INVALID_TICKET']),
+          401: errors.unauthenticated,
+          403: errors.forbidden,
+          409: errorResponse('The booking cannot be checked in, or it was already scanned.', ['INVALID_STATE', 'DUPLICATE_SCAN']),
+        },
+      },
+    },
     '/api/my/events': {
       get: {
         tags: ['Events'],
@@ -455,6 +472,14 @@ export const openApiDocument = {
         required: ['tierId', 'quantity'],
         properties: { tierId: { type: 'string' }, quantity: { type: 'integer', minimum: 1, maximum: 10, example: 2 } },
       },
+      CheckInRequest: {
+        type: 'object',
+        required: ['eventId', 'ticketToken'],
+        properties: {
+          eventId: { type: 'string' },
+          ticketToken: { type: 'string' },
+        },
+      },
       BookingWithEvent: {
         allOf: [
           ref('Booking'),
@@ -487,6 +512,7 @@ export const openApiDocument = {
           createdAt: { type: 'string', format: 'date-time' },
           paidAt: { type: 'string', format: 'date-time' },
           cancelledAt: { type: 'string', format: 'date-time' },
+          checkedInAt: { type: 'string', format: 'date-time' },
         },
       },
     },

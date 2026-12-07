@@ -4,7 +4,9 @@ import { createServer } from 'node:http';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DomainError } from '../domain/errors.js';
+import { createRateLimiter } from '../lib/rateLimit.js';
 import { Router } from './router.js';
+import { applySecurityHeaders } from './securityHeaders.js';
 
 const DEFAULT_PUBLIC_DIRECTORY = fileURLToPath(new URL('../../public/', import.meta.url));
 const CONTENT_TYPES = {
@@ -37,6 +39,9 @@ const STATUS_BY_CODE = {
   INVALID_STATE: 409,
   INVALID_TRANSITION: 409,
   NOT_SOLD_OUT: 409,
+  INVALID_TICKET: 400,
+  DUPLICATE_SCAN: 409,
+  RATE_LIMITED: 429,
   ALREADY_ON_WAITLIST: 409,
   OFFER_EXPIRED: 409,
   BOOKING_EXPIRED: 409,
@@ -127,14 +132,33 @@ async function servePublicFile(response, pathname, publicDirectory, method) {
   }
 }
 
-export function createAppServer({ router = new Router(), publicDirectory = DEFAULT_PUBLIC_DIRECTORY } = {}) {
+export function createAppServer({
+  router = new Router(),
+  publicDirectory = DEFAULT_PUBLIC_DIRECTORY,
+  loginRateLimiter = createRateLimiter({ limit: 10, windowMs: 15 * 60 * 1000 }),
+  checkinRateLimiter = createRateLimiter({ limit: 30, windowMs: 60 * 1000 }),
+} = {}) {
   if (!router.match('GET', '/health')) {
     router.get('/health', () => ({ status: 200, body: { status: 'ok' } }));
   }
 
   return createServer(async (request, response) => {
+    applySecurityHeaders(response);
     try {
       const url = new URL(request.url, 'http://localhost');
+      const limiter = request.method === 'POST' && url.pathname === '/api/auth/login'
+        ? loginRateLimiter
+        : request.method === 'POST' && url.pathname === '/api/checkin'
+          ? checkinRateLimiter
+          : null;
+      if (limiter) {
+        const result = limiter(request.socket.remoteAddress);
+        if (!result.allowed) {
+          response.setHeader('retry-after', String(result.retryAfterSeconds));
+          sendError(response, 429, 'RATE_LIMITED', 'Too many attempts. Try again later.');
+          return;
+        }
+      }
       const route = router.match(request.method ?? 'GET', url.pathname);
       const body = await readJsonBody(request);
 
