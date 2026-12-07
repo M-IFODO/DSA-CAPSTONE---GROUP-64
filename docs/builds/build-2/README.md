@@ -1,4 +1,4 @@
-# Build 2: Event search, sorting, backlog, first tests
+﻿# Build 2: Event search, sorting, backlog, first tests
 
 *Week 5 of the course. Starts from the finished state of Build 1.*
 
@@ -92,14 +92,14 @@
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-2.md and src/domain/.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-2/README.md and src/domain/.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-2.md`.
 
 ```text
 We are building Build 2 of the Event Ticketing capstone, in plain JavaScript
 (ES modules, Node 22.13 or newer, no outside packages). Read README.md,
-docs/user-stories.md, docs/build-2.md and everything in src/domain/ before you write
+docs/user-stories.md, docs/builds/build-2/README.md and everything in src/domain/ before you write
 anything.
 
 Add the following. Do not change what already works.
@@ -128,7 +128,7 @@ Add the following. Do not change what already works.
    - searchEvents(summaries, criteria, sortBy) = filter, then sort.
 
 4. Tests using node:test and node:assert/strict, in test/. One test for every
-   acceptance criterion for S02, S03, S05 and S06 in docs/build-2.md, and
+   acceptance criterion for S02, S03, S05 and S06 in docs/builds/build-2/README.md, and
    one for each S04 criterion about publishing that our class wrote.
    Include: the original list is unchanged after sorting and filtering, the
    sort is stable, an empty list, and every error code.
@@ -144,4 +144,6 @@ and any rule from this prompt that you were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 1](build-1.md) · [Build 3](build-3.md)
+[All milestones](milestones.md) Â· [Build 1](build-1.md) Â· [Build 3](build-3.md)
+
+

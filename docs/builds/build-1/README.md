@@ -1,4 +1,4 @@
-# Build 1: Domain core in the terminal
+﻿# Build 1: Domain core in the terminal
 
 *Week 4 of the course. You start from an empty folder.*
 
@@ -17,14 +17,14 @@ No stories are finished in this build. It builds the rules that S02, S03 and S06
 
 ## AI prompt
 
-Give your AI tool these files first: README.md and docs/build-1.md.
+Give your AI tool these files first: README.md and docs/builds/build-1/README.md.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-1.md`.
 
 ```text
 We are starting the Event Ticketing capstone in plain JavaScript (ES modules,
 Node 22.13 or newer, no outside packages). It runs in the terminal only: no
-server, no database. Read README.md and docs/build-1.md before you write
+server, no database. Read README.md and docs/builds/build-1/README.md before you write
 anything.
 
 Create these files, and set "type": "module" in package.json.
@@ -65,4 +65,6 @@ were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 2](build-2.md)
+[All milestones](milestones.md) Â· [Build 2](build-2.md)
+
+

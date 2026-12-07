@@ -33,7 +33,7 @@ Every Build session has four steps:
 
 ### The AI log
 
-Keep a file called `docs/ai-log.md`. For every important prompt, write:
+Keep an AI log for each build in `docs/ai-log/ai-log-build-N.md`. For every important prompt, write:
 
 - what you asked,
 - what came back,
@@ -126,12 +126,12 @@ Read in this order:
 
 ### Your Build 1 task
 
-Follow the "Done when" list in [docs/build-1.md](docs/build-1.md). Work on a branch called `build-1`, add your first entry to `docs/ai-log.md`, and open a pull request into `main`.
+Follow the "Done when" list in [docs/builds/build-1/README.md](docs/builds/build-1/README.md). Work on a branch called `build-1`, add your first entry to `docs/ai-log/ai-log-build-1.md`, and open a pull request into `main`.
 
 ## Documents
 
 - [docs/milestones.md](docs/milestones.md): the nine Builds at a glance, with a glossary.
-- [docs/build-1.md](docs/build-1.md) to [docs/build-9.md](docs/build-9.md): one file per Build, with its deliverables and its user stories with acceptance criteria.
+- [docs/builds/build-1/README.md](docs/builds/build-1/README.md) to [docs/builds/build-9/README.md](docs/builds/build-9/README.md): one file per Build, with its deliverables and its user stories with acceptance criteria.
 - [docs/user-stories.md](docs/user-stories.md): the product backlog and the definition of done.
 
 ## Rules of the road

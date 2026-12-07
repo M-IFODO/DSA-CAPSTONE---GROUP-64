@@ -1,4 +1,4 @@
-# Event Ticketing and Booking
+﻿# Event Ticketing and Booking
 
 Group capstone for the DSA Academy software development program. Organizers
 publish events, attendees book and pay for tickets (mock payment), and staff
@@ -33,3 +33,5 @@ The calls are in docs/api-examples.md, with a curl example for each one.
 ## Contributors
 
 Build 4: [github user name - Ciphersquire-Tech | Joy Ebube Iwedike]
+
+

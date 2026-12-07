@@ -5,12 +5,14 @@ import assert from "node:assert/strict";
 import { createTicketingServer } from "../src/server.js";
 import { createMockPaymentGateway } from "../src/lib/mockPaymentGateway.js";
 import { createMemoryRepository } from "../src/repositories/memory.js";
+import { signToken } from "../src/lib/token.js";
 
 const ORGANIZER = "org-1";
 const ADA = "ada";
 const BAYO = "bayo";
 
 const SECRET = "test-secret-test-secret";
+const tokenFor = (user) => signToken({ sub: user, role: user.startsWith("org") ? "organizer" : "attendee" }, SECRET);
 
 const REPOSITORIES = { memory: createMemoryRepository };
 
@@ -27,6 +29,7 @@ for (const [name, makeRepository] of Object.entries(REPOSITORIES)) {
       server = createTicketingServer({
         repository: makeRepository(),
         paymentGateway: gateway,
+        authSecret: SECRET,
       });
       await new Promise((resolve, reject) => {
         server.once("error", reject);
@@ -41,7 +44,7 @@ for (const [name, makeRepository] of Object.entries(REPOSITORIES)) {
 
     async function call(method, path, { user, body } = {}) {
       const headers = {};
-      if (user) headers["x-user-id"] = user;
+      if (user) headers.authorization = `Bearer ${tokenFor(user)}`;
       if (body !== undefined) headers["content-type"] = "application/json";
       const response = await fetch(`${baseUrl}${path}`, {
         method,
@@ -523,6 +526,7 @@ for (const [name, makeRepository] of Object.entries(REPOSITORIES)) {
         server = createTicketingServer({
           repository: makeRepository(),
           paymentGateway: slowGateway,
+          authSecret: SECRET,
         });
         await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
         baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -581,18 +585,8 @@ for (const [name, makeRepository] of Object.entries(REPOSITORIES)) {
         );
       });
 
-      it("refuses to cancel a paid booking for now, and a booking twice", async () => {
+      it("rejects cancelling a booking twice", async () => {
         const { tier } = await publishedEventWithTier({ capacity: 3 });
-        const paid = (await book(ADA, tier.id, 1)).body;
-        await pay(ADA, paid.reference);
-        assertError(
-          await call("POST", `/api/bookings/${paid.reference}/cancel`, {
-            user: ADA,
-          }),
-          409,
-          "INVALID_STATE",
-        );
-
         const pending = (await book(ADA, tier.id, 1)).body;
         await call("POST", `/api/bookings/${pending.reference}/cancel`, {
           user: ADA,

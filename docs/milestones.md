@@ -29,7 +29,7 @@ Open a Build's file to see its deliverables, what you practise, when it is done,
 | Test | Code that checks one acceptance criterion and fails if it is not met. |
 | Definition of done | The checklist every story must pass before it is finished. |
 | Pull request | A request to merge your `build-N` branch into `main`, so someone can review it first. |
-| AI log | `docs/ai-log.md`. For each prompt: what you asked, what came back, and what was wrong. |
+| AI log | `docs/ai-log/ai-log-build-N.md`. For each prompt: what you asked, what came back, and what was wrong. |
 | Stable sort | A sort that keeps equal items in their original order. |
 | Pure function | Same input, same output, and nothing outside it changes. |
 | State machine | A list of states and the only moves allowed between them. |

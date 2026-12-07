@@ -1,4 +1,4 @@
-# Build 6: Frontend on mock data
+﻿# Build 6: Frontend on mock data
 
 *Week 9 of the course. Starts from the finished state of Build 5.*
 
@@ -35,14 +35,14 @@ Criteria: see [Build 4](build-4.md). They must now also pass on the screen.
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-6.md and docs/api-examples.md.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-6/README.md and docs/api-examples.md.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-6.md`.
 
 ```text
 We are building Build 6 of the Event Ticketing capstone: the website, in plain
 HTML, CSS and JavaScript (ES modules in the browser, no framework, no build
-step). Read README.md, docs/user-stories.md, docs/build-6.md and
+step). Read README.md, docs/user-stories.md, docs/builds/build-6/README.md and
 docs/api-examples.md before you write anything.
 
 1. public/index.html: browse events, with search, a city filter, a maximum
@@ -60,7 +60,7 @@ docs/api-examples.md before you write anything.
 4. public/js/pages/home.js and event.js, and public/css/styles.css.
 
 Rules:
-- Prices are whole cents. Format them in one function: 250000 shows as ₦2,500.
+- Prices are whole cents. Format them in one function: 250000 shows as â‚¦2,500.
 - A quantity cannot go above 10 or above the seats left.
 - A sold-out tier is clearly marked and its button is disabled.
 - Checkout shows a countdown for how long the seats are held.
@@ -76,4 +76,6 @@ that you were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 5](build-5.md) · [Build 7](build-7.md)
+[All milestones](milestones.md) Â· [Build 5](build-5.md) Â· [Build 7](build-7.md)
+
+
