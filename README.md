@@ -23,6 +23,14 @@ Add sample data with `npm run seed`.
 Run the last-seat demo with `npm run oversell`.
 The database file is `data/ticketing.db` and is not committed.
 
+## Build 9
+
+Copy `.env.example` to `.env` and set separate `AUTH_SECRET` and `TICKET_SECRET` values. Start with `node --env-file=.env src/server.js`; `.env` is ignored by Git.
+Run the tests with `npm test` (on Windows, use `npm.cmd test`).
+Staff paste their login token, event ID and ticket code at `/checkin.html`; the server checks the token, payment and event.
+One scan checks the ticket in; another scan is refused and shows the first check-in time.
+There is no my-tickets page or `public/js/qr.js` yet, so this build does not show a QR code.
+
 ## Project Structure
 
 - docs/ — Project documentation and build requirements.

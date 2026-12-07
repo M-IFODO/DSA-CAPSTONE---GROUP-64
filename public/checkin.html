@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff check-in | Event Ticketing</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/pages/checkin.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Event Ticketing</a>
+      <a href="/">All events</a>
+    </header>
+    <main>
+      <h1>Staff ticket check-in</h1>
+      <p>Paste your staff login token, the event ID, and the ticket code.</p>
+      <form id="checkin-form">
+        <p class="field">
+          <label for="staff-token">Staff login token</label>
+          <input id="staff-token" name="staffToken" type="password" autocomplete="off" required />
+        </p>
+        <p class="field">
+          <label for="event-id">Event ID</label>
+          <input id="event-id" name="eventId" required />
+        </p>
+        <p class="field">
+          <label for="ticket-code">Ticket code</label>
+          <textarea id="ticket-code" name="ticketToken" rows="4" required></textarea>
+        </p>
+        <button class="primary" type="submit">Check in</button>
+      </form>
+      <p id="result" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

@@ -1,6 +1,4 @@
-// Build 9: sign up, log in, and say who you are.
-// Passwords are hashed with scrypt and never returned. The token carries the
-// user's id and role, signed with the server's secret.
+
 
 import { DomainError } from '../domain/errors.js';
 import { newId } from '../domain/ids.js';

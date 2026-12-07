@@ -5,6 +5,9 @@ export class DomainError extends Error {
     'SOLD_OUT',
     'INVALID_STATE',
     'NOT_SOLD_OUT',
+    'INVALID_TICKET',
+    'DUPLICATE_SCAN',
+    'RATE_LIMITED',
   ]);
 
   constructor(code, message, details = {}) {

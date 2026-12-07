@@ -25,6 +25,7 @@ describe('OpenAPI document', () => {
       'POST /api/auth/signup',
       'POST /api/auth/login',
       'GET /api/auth/me',
+      'POST /api/checkin',
       'GET /api/my/events',
       'GET /api/bookings',
       'POST /api/events',

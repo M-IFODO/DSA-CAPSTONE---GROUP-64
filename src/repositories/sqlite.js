@@ -58,6 +58,7 @@ const toBooking = (row) =>
     createdAt: row.created_at,
     paidAt: row.paid_at,
     cancelledAt: row.cancelled_at,
+    checkedInAt: row.checked_in_at,
   });
 
 export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
@@ -102,17 +103,20 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
 
     insertBooking: db.prepare(
       `INSERT INTO bookings (id, reference, user_id, event_id, tier_id, quantity, amount_cents,
-                             status, charge_id, created_at, paid_at, cancelled_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                             status, charge_id, created_at, paid_at, cancelled_at, checked_in_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ),
     findBookingByReference: db.prepare('SELECT * FROM bookings WHERE reference = ?'),
     listBookingsForUser: db.prepare('SELECT * FROM bookings WHERE user_id = ? ORDER BY created_at DESC, rowid DESC'),
     updateBooking: db.prepare(
-      `UPDATE bookings SET status = ?, charge_id = ?, paid_at = ?, cancelled_at = ?
+      `UPDATE bookings SET status = ?, charge_id = ?, paid_at = ?, cancelled_at = ?, checked_in_at = ?
        WHERE reference = ?`,
     ),
+    checkInBooking: db.prepare(
+      "UPDATE bookings SET status = 'checked_in', checked_in_at = ? WHERE reference = ? AND event_id = ? AND status = 'paid'",
+    ),
     compareAndSetBookingStatus: db.prepare(
-      `UPDATE bookings SET status = ?, charge_id = ?, paid_at = ?, cancelled_at = ?
+      `UPDATE bookings SET status = ?, charge_id = ?, paid_at = ?, cancelled_at = ?, checked_in_at = ?
        WHERE reference = ? AND status = ?`,
     ),
     bookingById: db.prepare('SELECT * FROM bookings WHERE id = ?'),
@@ -210,6 +214,7 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
         booking.createdAt,
         booking.paidAt ?? null,
         booking.cancelledAt ?? null,
+        booking.checkedInAt ?? null,
       );
       return findBooking(booking.reference);
     },
@@ -225,9 +230,13 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
         booking.chargeId ?? null,
         booking.paidAt ?? null,
         booking.cancelledAt ?? null,
+        booking.checkedInAt ?? null,
         booking.reference,
       );
       return findBooking(booking.reference);
+    },
+    async checkInBooking(reference, eventId, checkedInAt) {
+      return sql.checkInBooking.run(checkedInAt, reference, eventId).changes === 1;
     },
     async compareAndSetBookingStatus(reference, expectedStatus, booking) {
       const result = sql.compareAndSetBookingStatus.run(
@@ -235,6 +244,7 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
         booking.chargeId ?? null,
         booking.paidAt ?? null,
         booking.cancelledAt ?? null,
+        booking.checkedInAt ?? null,
         reference,
         expectedStatus,
       );
@@ -244,7 +254,7 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
       db.exec('BEGIN IMMEDIATE');
       try {
         const row=sql.bookingById.get(bookingId);
-        if(!row||sql.compareAndSetBookingStatus.run(nextStatus,row.charge_id,row.paid_at,cancelledAt,row.reference,expectedStatus).changes!==1){db.exec('ROLLBACK');return null;}
+        if(!row||sql.compareAndSetBookingStatus.run(nextStatus,row.charge_id,row.paid_at,cancelledAt,row.checked_in_at,row.reference,expectedStatus).changes!==1){db.exec('ROLLBACK');return null;}
         if(sql.releaseSeats.run(row.quantity,row.tier_id,row.quantity).changes!==1)throw new Error('Seat release failed');
         db.exec('COMMIT'); return {tierId:row.tier_id,quantity:row.quantity};
       } catch(error){db.exec('ROLLBACK');throw error;}
@@ -271,7 +281,7 @@ export function createSqliteRepository({ path, db = openDatabase(path) } = {}) {
         if(!offer||offer.status!=='pending'||offer.attendee_id!==attendeeId||offer.expires_at<=now){db.exec('ROLLBACK');return null;}
         const tier=sql.findTier.get(offer.tier_id);const event=sql.findEvent.get(tier.event_id);
         const booking={id:bookingId,reference,userId:attendeeId,eventId:event.id,tierId:tier.id,quantity:offer.quantity,amountCents:tier.price_cents*offer.quantity,status:'pending',createdAt:now};
-        sql.ensureUser.run(attendeeId);sql.insertBooking.run(booking.id,booking.reference,booking.userId,booking.eventId,booking.tierId,booking.quantity,booking.amountCents,booking.status,null,booking.createdAt,null,null);
+        sql.ensureUser.run(attendeeId);sql.insertBooking.run(booking.id,booking.reference,booking.userId,booking.eventId,booking.tierId,booking.quantity,booking.amountCents,booking.status,null,booking.createdAt,null,null,null);
         db.prepare("UPDATE waitlist_offers SET status='accepted' WHERE id=? AND status='pending'").run(offerId);
         db.exec('COMMIT');return booking;
       }catch(error){db.exec('ROLLBACK');throw error;}
