@@ -166,3 +166,18 @@ export function sortEvents(summaries, sortBy = 'date') {
 export function searchEvents(summaries, criteria = {}, sortBy = 'date') {
   return sortEvents(filterEvents(summaries, criteria), sortBy);
 }
+
+// A summary is what the event list shows: the event plus numbers from its tiers.
+export function summarizeEvent(event, tiers) {
+  return {
+    id: event.id,
+    title: event.title,
+    city: event.city,
+    venue: event.venue,
+    startsAt: event.startsAt,
+    status: event.status,
+    tierCount: tiers.length,
+    minPriceCents: tiers.length ? Math.min(...tiers.map((t) => t.priceCents)) : null,
+    seatsLeft: tiers.reduce((total, t) => total + (t.capacity - t.sold), 0),
+  };
+}

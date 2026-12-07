@@ -1,4 +1,4 @@
-# Build 8: Refunds, waitlist, expiry, real test suite
+﻿# Build 8: Refunds, waitlist, expiry, real test suite
 
 *Week 11 of the course. Starts from the finished state of Build 7.*
 
@@ -62,14 +62,14 @@
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-8.md, docs/debugging-exercise.md (when your instructor gives it to you) and everything in src/ and test/.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-8/README.md, docs/debugging-exercise.md (when your instructor gives it to you) and everything in src/ and test/.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-8.md`.
 
 ```text
 We are building Build 8 of the Event Ticketing capstone, in plain JavaScript
 (ES modules, Node 22.13 or newer, no outside packages). Read README.md,
-docs/user-stories.md, docs/build-8.md and everything in src/ and test/ before
+docs/user-stories.md, docs/builds/build-8/README.md and everything in src/ and test/ before
 you write anything.
 
 1. src/lib/clock.js: a clock that the code asks for the time, so tests can
@@ -111,4 +111,6 @@ rule from this prompt that you were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 7](build-7.md) · [Build 9](build-9.md)
+[All milestones](milestones.md) Â· [Build 7](build-7.md) Â· [Build 9](build-9.md)
+
+

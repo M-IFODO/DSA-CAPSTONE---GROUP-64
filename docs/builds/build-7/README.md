@@ -1,4 +1,4 @@
-# Build 7: Login, roles and a connected app
+﻿# Build 7: Login, roles and a connected app
 
 *Week 10 of the course. Starts from the finished state of Build 6.*
 
@@ -62,14 +62,14 @@ Criteria: see [Build 2](build-2.md). They must now also pass on the screen.
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-7.md, docs/api-examples.md and everything in src/ and public/.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-7/README.md, docs/api-examples.md and everything in src/ and public/.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-7.md`.
 
 ```text
 We are building Build 7 of the Event Ticketing capstone, in plain JavaScript
 (ES modules, Node 22.13 or newer, no outside packages). Read README.md,
-docs/user-stories.md, docs/build-7.md, docs/api-examples.md and everything in
+docs/user-stories.md, docs/builds/build-7/README.md, docs/api-examples.md and everything in
 src/ and public/ before you write anything.
 
 1. src/lib/password.js: hash and verify passwords with scrypt from node:crypto,
@@ -108,4 +108,6 @@ and any rule from this prompt that you were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 6](build-6.md) · [Build 8](build-8.md)
+[All milestones](milestones.md) Â· [Build 6](build-6.md) Â· [Build 8](build-8.md)
+
+

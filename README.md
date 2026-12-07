@@ -13,6 +13,16 @@ The project will be developed collaboratively by eight group members using the n
 - All contributions must be tested and documented.
 - Development must follow the agreed GitHub branching workflow.
 
+## Build 5
+
+Event and booking data now use SQLite.
+An atomic seat update stops two bookings from taking the last ticket.
+Start the app with `npm start`.
+Run the tests with `npm test`.
+Add sample data with `npm run seed`.
+Run the last-seat demo with `npm run oversell`.
+The database file is `data/ticketing.db` and is not committed.
+
 ## Project Structure
 
 - docs/ — Project documentation and build requirements.

@@ -1,4 +1,4 @@
-# Build 9: QR check-in, CI, security, demo-ready
+﻿# Build 9: QR check-in, CI, security, demo-ready
 
 *Week 12 of the course. Starts from the finished state of Build 8.*
 
@@ -48,14 +48,14 @@ Build 9 adds the automated workflow. The criteria are in the second bullet below
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-9.md and everything in src/, public/ and test/.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-9/README.md and everything in src/, public/ and test/.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-9.md`.
 
 ```text
 We are building Build 9 of the Event Ticketing capstone, in plain JavaScript
 (ES modules, Node 22.13 or newer, no outside packages). Read README.md,
-docs/user-stories.md, docs/build-9.md and everything in src/, public/ and
+docs/user-stories.md, docs/builds/build-9/README.md and everything in src/, public/ and
 test/ before you write anything.
 
 1. src/lib/ticketToken.js: sign and verify a ticket token with HMAC-SHA256 from
@@ -98,4 +98,6 @@ unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 8](build-8.md)
+[All milestones](milestones.md) Â· [Build 8](build-8.md)
+
+

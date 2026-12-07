@@ -1,4 +1,4 @@
-# Build 5: SQLite and the overselling fix
+﻿# Build 5: SQLite and the overselling fix
 
 *Week 8 of the course. Starts from the finished state of Build 4.*
 
@@ -24,16 +24,16 @@
 
 ## AI prompt
 
-Give your AI tool these files first: README.md, docs/user-stories.md, docs/build-5.md and everything in src/.
+Give your AI tool these files first: README.md, docs/user-stories.md, docs/builds/build-5/README.md and everything in src/.
 
-Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log.md`.
+Then paste the prompt below. When it answers, do not trust it yet: read the code, run the checks in "Done when", and write what was wrong in `docs/ai-log/ai-log-build-5.md`.
 
 ### Prompt 1: move to SQLite and reproduce the problem
 
 ```text
 We are building Build 5 of the Event Ticketing capstone, in plain JavaScript
 (ES modules, Node 22.13 or newer, no outside packages). Read README.md,
-docs/user-stories.md, docs/build-5.md and everything in src/ before you write
+docs/user-stories.md, docs/builds/build-5/README.md and everything in src/ before you write
 anything.
 
 1. src/db/schema.sql and src/db/connection.js using node:sqlite. Tables for
@@ -79,4 +79,6 @@ List every file you changed and anything you were unsure about.
 
 The Definition of done in [user-stories.md](user-stories.md) applies to every story in this build.
 
-[All milestones](milestones.md) · [Build 4](build-4.md) · [Build 6](build-6.md)
+[All milestones](milestones.md) Â· [Build 4](build-4.md) Â· [Build 6](build-6.md)
+
+

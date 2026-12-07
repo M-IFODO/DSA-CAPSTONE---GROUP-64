@@ -383,7 +383,10 @@ for (const [name, makeRepository] of Object.entries(REPOSITORIES)) {
       });
 
       it('refunds a paid booking and rejects cancelling any booking twice', async () => {
-        const { tier } = await publishedEventWithTier({ capacity: 3 });
+        const { tier } = await publishedEventWithTier(
+          { capacity: 3 },
+          { startsAt: new Date(Date.now() + 36 * 60 * 60 * 1000).toISOString() },
+        );
         const paid = (await book(ADA, tier.id, 1)).body;
         await pay(ADA, paid.reference);
         const refunded = await call('POST', `/api/bookings/${paid.reference}/cancel`, { user: ADA });
