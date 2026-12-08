@@ -1,5 +1,73 @@
-\<!doctype html>
+<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Event Ticketing</title></head>
-<body><h1>Event Ticketing</h1><p>API is running.</p></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Ticketing</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/typewriter.js"></script>
+    <script type="module" src="/js/pages/home.js"></script>
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a class="brand" href="/">Event Ticketing</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#events">Browse events</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#help">Help</a>
+        <a class="staff-link" href="/checkin.html">Staff check-in</a>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>Menu</span><span aria-hidden="true">☰</span>
+      </button>
+    </header>
+    <main class="home-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Find your next experience</p>
+          <h1 id="hero-title">Discover <span id="typed-phrase" class="typed-phrase">unforgettable live music.</span></h1>
+          <form id="search-form" class="hero-search" role="search">
+            <label class="visually-hidden" for="q">Search events</label>
+            <input id="q" name="q" type="search" placeholder="Search events, places, and more" />
+            <button class="search-button" type="submit" aria-label="Search events">⌕</button>
+          </form>
+          <p class="hero-note">Find live events, festivals, comedy and more across Nigeria.</p>
+        </div>
+      </section>
+
+      <div class="home-content">
+        <section class="browse-section" aria-label="Find an event">
+          <form id="filters" class="filters">
+            <p class="field"><label for="city">City</label><select id="city" name="city"><option value="">All cities</option></select></p>
+            <p class="field"><label for="from">From date</label><input id="from" name="from" type="date" /></p>
+            <p class="field"><label for="to">To date</label><input id="to" name="to" type="date" /></p>
+            <p class="field"><label for="maxPrice">Max price (₦)</label><input id="maxPrice" name="maxPrice" type="number" min="0" step="1" /></p>
+            <p class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="date">Date</option><option value="price">Price</option><option value="availability">Availability</option></select></p>
+            <label class="available-field"><input id="onlyAvailable" name="onlyAvailable" type="checkbox" /> Available tickets only</label>
+            <div class="filter-actions"><button class="primary" type="submit">Apply filters</button><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
+          </form>
+        </section>
+
+        <section id="how-it-works" class="how-section" aria-labelledby="how-title">
+          <p class="section-kicker">A simpler way to go out</p>
+          <h2 id="how-title">How it works</h2>
+          <p class="how-intro">Browse events, book your seats, then pay and get a ticket code to show at the door.</p>
+          <div class="how-grid">
+            <article class="how-card"><span class="step-number">01</span><h3>Find an event</h3><p>Browse upcoming events and find one that feels right for you.</p></article>
+            <article class="how-card"><span class="step-number">02</span><h3>Pick your tickets</h3><p>Choose a ticket tier and the number of seats you need.</p></article>
+            <article class="how-card"><span class="step-number">03</span><h3>Pay and get your code</h3><p>Complete checkout and keep your booking code for the event.</p></article>
+          </div>
+        </section>
+
+        <section id="events" class="events-section" aria-labelledby="events-title">
+          <div class="section-heading"><div><p class="section-kicker">Pick your next plan</p><h2 id="events-title">Upcoming events</h2></div><p id="status" role="status" class="status">Loading events…</p></div>
+          <ul id="events-list" class="event-list"></ul>
+        </section>
+      </div>
+    </main>
+    <footer class="footer" id="help">
+      <div class="footer-inner"><div><a class="footer-brand" href="/">Event Ticketing</a><p>Find tickets for things worth looking forward to.</p></div><div class="footer-help"><h2>Need a hand?</h2><a href="mailto:help@eventticketing.example">help@eventticketing.example</a><a href="/docs.html">API docs</a></div></div>
+      <p class="footer-note">Event Ticketing capstone project</p>
+    </footer>
+  </body>
 </html>

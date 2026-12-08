@@ -4,12 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Event Ticketing API docs</title>
+    <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <!-- Scalar renders /openapi.json as interactive docs. It runs in the browser
-         only; the project itself still has no outside packages. -->
-    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.72.4/dist/browser/standalone.js"></script>
-    <script type="module" src="/js/pages/docs.js"></script>
+    <header class="site-header">
+      <a class="brand" href="/">Event Ticketing</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/">Events</a>
+        <a href="/checkin.html">Staff check-in</a>
+      </nav>
+    </header>
+    <main>
+      <h1>API documentation</h1>
+      <p>Open the API description as JSON:</p>
+      <p><a href="/openapi.json">Open API description</a></p>
+    </main>
+    <footer class="footer"><p>Event Ticketing</p></footer>
   </body>
 </html>
