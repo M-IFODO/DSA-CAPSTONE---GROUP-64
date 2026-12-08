@@ -1,6 +1,5 @@
 // The API seam. Pages call only these functions and never call fetch.
-// For now they read from mockData.js and return the same shapes as the real API
-// (docs/api-examples.md). In Build 7 this ONE file switches to fetch('/api/...').
+// Event data comes from mockData.js; server-backed page requests also stay here.
 
 import { mockEvents } from './mockData.js';
 
@@ -35,12 +34,14 @@ function seatsLeft(event) {
 }
 
 // GET /api/events -> { events: [...] }
-export async function listEvents({ q = '', city = '', maxPriceCents, onlyAvailable = false, sort = 'date' } = {}) {
+export async function listEvents({ q = '', city = '', from = '', to = '', maxPriceCents, onlyAvailable = false, sort = 'date' } = {}) {
   await wait();
   const needle = q.trim().toLowerCase();
   let result = events.filter((e) => e.status === 'published');
   if (needle) result = result.filter((e) => `${e.title} ${e.venue}`.toLowerCase().includes(needle));
   if (city) result = result.filter((e) => e.city.toLowerCase() === city.toLowerCase());
+  if (from) result = result.filter((e) => e.startsAt.slice(0, 10) >= from);
+  if (to) result = result.filter((e) => e.startsAt.slice(0, 10) <= to);
   if (Number.isFinite(maxPriceCents)) result = result.filter((e) => lowestPrice(e) <= maxPriceCents);
   if (onlyAvailable) result = result.filter((e) => seatsLeft(e) > 0);
 
@@ -102,4 +103,21 @@ export async function pay(reference, paymentToken) {
   }
   booking.status = 'paid';
   return copy(booking);
+}
+
+// The staff check-in page uses the server API through this same seam.
+export async function checkInTicket({ eventId, ticketToken, staffToken }) {
+  const response = await fetch('/api/checkin', {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${staffToken}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ eventId, ticketToken }),
+  });
+  const body = await response.json();
+  if (!response.ok) {
+    throw apiError(response.status, body.error?.code ?? 'REQUEST_FAILED', body.error?.message ?? 'Check-in failed');
+  }
+  return body;
 }

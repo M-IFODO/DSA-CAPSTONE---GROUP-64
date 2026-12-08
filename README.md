@@ -30,6 +30,14 @@ Add sample data with `npm run seed`.
 Run the last-seat demo with `npm run oversell`.
 The database file is `data/ticketing.db` and is not committed.
 
+## Build 6
+
+This is an event ticket site made with plain HTML, CSS and JavaScript.
+It shows mock events and lets people search, choose tickets and try checkout.
+The sample events are in `public/js/mockData.js` and page data goes through `public/js/api.js`.
+Start it with `npm start`.
+Open `http://localhost:3000`.
+
 ## Build 9
 
 Copy `.env.example` to `.env` and set separate `AUTH_SECRET` and `TICKET_SECRET` values. Start with `node --env-file=.env src/server.js`; `.env` is ignored by Git.
@@ -49,3 +57,8 @@ There is no my-tickets page or `public/js/qr.js` yet, so this build does not sho
 
 Contributions must be made through individual build branches and pull requests.
 Direct pushes to main are not permitted.
+
+## Hero Photo Credit
+
+Hero photo: "[A musician singing and playing guitar on stage at an outdoor festival]" by [PeopleImages] on Pexels ([http://195.154.178.81/DATA/i_collage/pi/shoots/782675.jpg]).
+Quality increased with an AI upscaling tool.

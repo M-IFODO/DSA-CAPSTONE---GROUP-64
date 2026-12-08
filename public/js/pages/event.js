@@ -3,7 +3,23 @@ import { el, clear, formatMoney, formatDate, formatCountdown } from '../ui.js';
 
 const page = document.querySelector('#page');
 const eventId = new URLSearchParams(location.search).get('id');
+const menuToggle = document.querySelector('#menu-toggle');
+const siteNav = document.querySelector('#site-nav');
 let countdownTimer = null;
+
+function closeMenu() {
+  siteNav.classList.remove('is-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  siteNav.classList.toggle('is-open', !isOpen);
+});
+siteNav.addEventListener('click', (event) => {
+  if (event.target.closest('a')) closeMenu();
+});
 
 function showError(message) {
   clear(page);
@@ -122,6 +138,7 @@ function showCheckout(event, tier, booking) {
       return;
     }
     timer.textContent = `Seats held for ${formatCountdown(seconds)}`;
+    timer.classList.toggle('countdown--urgent', seconds <= 60);
   }
   tick();
   countdownTimer = setInterval(tick, 1000);

@@ -6,14 +6,29 @@
     <title>Event | Event Ticketing</title>
     <link rel="stylesheet" href="/css/styles.css">
   </head>
-  <body>
+  <body class="event-page">
     <header class="site-header">
       <a class="brand" href="/">Event Ticketing</a>
-      <a href="/">All events</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="/#events">Browse events</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#help">Help</a>
+        <a class="staff-link" href="/checkin.html">Staff check-in</a>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>Menu</span><span aria-hidden="true">☰</span>
+      </button>
     </header>
     <main id="page">
       <p role="status" class="status">Loading…</p>
     </main>
+    <footer class="footer" id="help">
+      <div class="footer-inner">
+        <div><a class="footer-brand" href="/">Event Ticketing</a><p>Find tickets for things worth looking forward to.</p></div>
+        <div class="footer-help"><h2>Need a hand?</h2><a href="mailto:help@eventticketing.example">help@eventticketing.example</a><a href="/docs.html">API docs</a></div>
+      </div>
+      <p class="footer-note">Event Ticketing capstone project</p>
+    </footer>
     <script type="module" src="/js/pages/event.js"></script>
   </body>
 </html>
