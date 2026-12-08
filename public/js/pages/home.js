@@ -12,25 +12,6 @@ const sortSelect = document.querySelector('#sort');
 const availableInput = document.querySelector('#onlyAvailable');
 const statusEl = document.querySelector('#status');
 const listEl = document.querySelector('#events-list');
-const menuToggle = document.querySelector('#menu-toggle');
-const siteNav = document.querySelector('#site-nav');
-
-function closeMenu() {
-  siteNav.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  siteNav.classList.toggle('is-open', !isOpen);
-});
-siteNav.addEventListener('click', (event) => {
-  if (event.target.closest('a')) closeMenu();
-});
-menuToggle.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMenu();
-});
 
 function eventCard(event, index) {
   const lowestPrice = Math.min(...event.tiers.map((tier) => tier.priceCents));
@@ -79,9 +60,10 @@ async function loadEvents() {
   statusEl.textContent = 'Loading events…';
   clear(listEl);
   try {
-    const { events } = await listEvents(filterOptions());
+    const { events, total } = await listEvents(filterOptions());
     render(events);
-    statusEl.textContent = `${events.length} event${events.length === 1 ? '' : 's'} found`;
+    const count = total ?? events.length;
+    statusEl.textContent = `${count} event${count === 1 ? '' : 's'} found`;
   } catch (error) {
     statusEl.textContent = `Could not load events: ${error.message}`;
   }
@@ -90,11 +72,11 @@ async function loadEvents() {
 async function initialize() {
   statusEl.textContent = 'Loading events…';
   try {
-    const { events } = await listEvents({});
+    const { events, total } = await listEvents({});
     const cities = [...new Set(events.map((event) => event.city))].sort();
     for (const city of cities) citySelect.append(el('option', { value: city, text: city }));
     render(events);
-    statusEl.textContent = `${events.length} events found`;
+    statusEl.textContent = `${total ?? events.length} events found`;
   } catch (error) {
     statusEl.textContent = `Could not load events: ${error.message}`;
   }

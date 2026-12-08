@@ -6,7 +6,7 @@
   --concert-blue: #28558f;
   --warm-light: #ffd18d;
   --warm-soft: #f8e4c6;
-  --bg: #f4f6fa;
+  --bg: #f6f4f0;
   --ink: #19263b;
   --muted: #58677d;
   --success: #286346;
@@ -72,6 +72,7 @@ a:hover { color: var(--brand-dark); }
   padding: var(--space-3) clamp(1rem, 4vw, 4rem);
   background: var(--navy);
   color: #fff;
+  box-shadow: 0 3px 12px rgb(14 29 52 / 18%);
 }
 
 .site-header a { color: #fff; text-decoration: none; font-weight: 650; }
@@ -149,9 +150,9 @@ button:disabled { border-color: var(--line); background: var(--sold-out); color:
 }
 
 /* Home page refresh */
-.home-page { --brand: #ef9b52; --brand-dark: #a64e30; --teal: #62d3c1; --bg: #f7f8fa; }
+.home-page { --brand: #ef9b52; --brand-dark: #a64e30; --teal: #62d3c1; --bg: #f6f4f0; }
 .home-page main.home-main { width: 100%; max-width: none; margin: 0; padding: 0 0 5rem; }
-.home-page .site-header { position: relative; width: 100%; min-height: 5.5rem; padding-inline: clamp(1.25rem, 4vw, 4rem); border-top: 4px solid var(--brand); background: #fff; color: var(--ink); }
+.home-page .site-header { position: relative; width: 100%; min-height: 5.5rem; padding-inline: clamp(1.25rem, 4vw, 4rem); border-top: 0; background: #fff; color: var(--ink); }
 .home-page .site-header a { color: var(--ink); }
 .home-page .site-header a:hover { color: var(--brand-dark); }
 .home-page .brand { font-size: 1.35rem; }
@@ -263,8 +264,8 @@ button:disabled { border-color: var(--line); background: var(--sold-out); color:
 }
 
 /* Event details and checkout share the home page palette and navigation. */
-.event-page { --brand: #ef9b52; --brand-dark: #a64e30; --bg: #f7f8fa; }
-.event-page .site-header { position: relative; width: 100%; min-height: 5.5rem; padding-inline: clamp(1.25rem, 4vw, 4rem); border-top: 4px solid var(--brand); background: #fff; color: var(--ink); }
+.event-page { --brand: #ef9b52; --brand-dark: #a64e30; --bg: #f6f4f0; }
+.event-page .site-header { position: relative; width: 100%; min-height: 5.5rem; padding-inline: clamp(1.25rem, 4vw, 4rem); border-top: 0; background: #fff; color: var(--ink); }
 .event-page .site-header a { color: var(--ink); text-decoration: none; }
 .event-page .site-header a:hover { color: var(--brand-dark); }
 .event-page .brand { font-size: 1.35rem; }
@@ -292,6 +293,68 @@ button:disabled { border-color: var(--line); background: var(--sold-out); color:
 .event-page .pay-form label { flex-basis: 100%; }
 .event-page .pay-form select { min-width: min(100%, 16rem); }
 .event-page .footer { padding: 3rem clamp(1rem, 6vw, 6rem) 1rem; text-align: left; }
+
+.account-nav { display: flex; align-items: center; justify-content: flex-end; gap: 0.85rem; }
+.nav-user { max-width: 13rem; overflow: hidden; color: var(--ink); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.role-link, .signin-link { color: var(--brand-dark); font-weight: 750; text-decoration: none; }
+.logout-button { padding: 0.45rem 0.85rem; border-radius: 999px; background: var(--navy); color: #fff; }
+.site-header .account-nav a { color: var(--brand-dark); }
+.site-header .account-nav .logout-button { color: #fff; }
+.site-header .brand,
+.site-header .account-nav > * { display: inline-flex; min-height: 3rem; align-items: center; }
+.site-header .account-nav > .logout-button { justify-content: center; margin: 0; padding: 0.45rem 0.85rem; line-height: 1.2; }
+.site-header .menu-toggle { display: none; align-items: center; gap: 0.6rem; padding: 0.5rem 0.8rem; border: 1px solid #d9dee7; border-radius: 0.6rem; background: #fff; color: var(--ink); }
+
+.account-page { --brand: #ef9b52; --brand-dark: #a64e30; --bg: #f6f4f0; background: var(--bg); }
+.account-page .site-header { position: relative; display: flex; width: 100%; min-height: 5.5rem; align-items: center; padding-inline: clamp(1.25rem, 4vw, 4rem); border-top: 0; background: #fff; color: var(--ink); box-shadow: 0 3px 12px rgb(14 29 52 / 10%); }
+.account-page .site-header a { color: var(--ink); text-decoration: none; }
+.account-page .site-header a:hover { color: var(--brand-dark); }
+.account-page .brand { display: inline-flex; min-height: 3rem; align-items: center; margin: 0; font-size: 1.35rem; line-height: 1.2; white-space: nowrap; }
+.account-page .site-nav { flex: 1 1 auto; align-self: stretch; align-items: center; justify-content: flex-end; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.account-page .site-nav > a { display: inline-flex; min-height: 3rem; align-items: center; line-height: 1.2; white-space: nowrap; }
+.account-page .account-nav { align-items: center; gap: 0.75rem; line-height: 1.2; }
+.account-page .account-nav > a,
+.account-page .account-nav > button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; margin: 0; line-height: 1.2; }
+.account-page .menu-toggle { align-self: center; line-height: 1.2; }
+.account-main { width: min(100% - 2rem, 34rem); margin-inline: auto; padding: clamp(3rem, 9vh, 6rem) 0; }
+.account-main > h1 { margin-bottom: 1.5rem; text-align: center; }
+.account-switch { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1rem; }
+.account-switch button { min-height: 2.7rem; padding: 0.55rem 1.1rem; border: 1px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); font-weight: 700; }
+.account-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.account-switch button:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
+.account-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.account-card, .booking-card { margin-bottom: 1.25rem; padding: clamp(1.2rem, 3vw, 1.75rem); border: 1px solid #e0e4eb; border-radius: 1rem; background: #fff; box-shadow: 0 8px 24px rgb(14 29 52 / 6%); }
+.account-card h2, .booking-card h2 { margin-bottom: 1rem; }
+.account-card .field { margin: 0 0 1rem; }
+.account-card input, .account-card select { width: 100%; min-height: 2.8rem; border-color: #c8d0dd; }
+.account-card button, .booking-card button { min-height: 2.7rem; padding: 0.55rem 1.1rem; border: 0; border-radius: 999px; background: var(--navy); color: #fff; }
+.account-card button:hover:not(:disabled), .booking-card button:hover:not(:disabled) { background: #1a385e; }
+.account-card button:disabled, .booking-card button:disabled { background: var(--sold-out); }
+.form-status { min-height: 1.5em; margin: 0.75rem 0 0; color: var(--error); }
+.booking-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.booking-card { height: 100%; margin: 0; }
+.booking-card h2, .booking-card h3 { margin-bottom: 0.5rem; }
+.booking-card p { margin-bottom: 0.65rem; }
+.booking-card .ticket-code { overflow-wrap: anywhere; padding: 0.75rem; border-radius: 0.6rem; background: #edf2f8; color: var(--ink); font-weight: 700; }
+.cancel-panel { margin-top: 0.75rem; padding: 0.85rem; border-radius: 0.75rem; background: #f4f6fa; }
+.cancel-panel[hidden] { display: none; }
+.cancel-panel button + button { margin-left: 0.5rem; }
+.cancel-panel .secondary-button { border: 1px solid #b7c0cd; background: #fff; color: var(--ink); }
+.organizer-tier-list { margin: 0.5rem 0 1rem; padding-left: 1.2rem; color: var(--muted); }
+.account-page .footer { padding: 2.5rem 1rem; }
+
+@media (max-width: 54rem) {
+  .booking-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 38rem) {
+  .site-header { flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.7rem; }
+  .site-header .menu-toggle { display: inline-flex; }
+  .site-header .site-nav { display: none; order: 3; width: 100%; flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 0; font-size: 0.95rem; }
+  .site-header .site-nav.is-open { display: flex; }
+  .site-header .site-nav > a { padding: 0.65rem 0; border-top: 1px solid #e7eaf0; }
+  .site-header .account-nav { justify-content: flex-start; flex-wrap: wrap; padding: 0.65rem 0; border-top: 1px solid #e7eaf0; }
+  .account-grid { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 38rem) {
   .event-page .site-header { min-height: 4.5rem; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.7rem; }

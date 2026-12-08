@@ -38,6 +38,17 @@ The sample events are in `public/js/mockData.js` and page data goes through `pub
 Start it with `npm start`.
 Open `http://localhost:3000`.
 
+## Build 7
+
+The website can sign in to the API and show pages for each account role.
+Set `AUTH_SECRET` and `TICKET_SECRET` in your terminal before starting:
+`$env:AUTH_SECRET="your-auth-secret"` and `$env:TICKET_SECRET="your-ticket-secret"`.
+Then run `npm start` and open `http://localhost:3000`.
+Use `npm run create-user -- name email password organizer` to make an organizer,
+or replace `organizer` with `staff` to make a staff account.
+Attendees can book tickets and see their bookings; organizers manage events;
+staff check tickets in. Public sign-up makes attendee accounts only.
+
 ## Build 9
 
 Copy `.env.example` to `.env` and set separate `AUTH_SECRET` and `TICKET_SECRET` values. Start with `node --env-file=.env src/server.js`; `.env` is ignored by Git.

@@ -14,9 +14,9 @@
 import { DATABASE_PATH } from '../src/config.js';
 import { openDatabase } from '../src/db/connection.js';
 import { createSqliteRepository } from '../src/repositories/sqlite.js';
-import { createAuthService } from '../src/services/authService.js';
 import { createEventService } from '../src/services/eventService.js';
 import { addBulkEvents, countBulkEvents } from './lib/bulkEvents.js';
+import { createUser } from './lib/createUser.js';
 
 const BULK = Number(process.argv[2] ?? 2000);
 if (!Number.isInteger(BULK) || BULK < 0 || BULK > 1_000_000) {
@@ -59,12 +59,10 @@ const EVENTS = [
 const db = openDatabase(DATABASE_PATH);
 const repository = createSqliteRepository({ db });
 try {
-  // The secret only matters for tokens, and the seed does not use them.
-  const auth = createAuthService({ repository, authSecret: 'seed-script-not-used-for-tokens' });
   const ids = {};
   for (const user of DEMO_USERS) {
     const found = await repository.findUserByEmail(user.email);
-    ids[user.role] = found ? found.id : (await auth.signup({ ...user, password: DEMO_PASSWORD })).user.id;
+    ids[user.role] = found ? found.id : (await createUser(repository, { ...user, password: DEMO_PASSWORD })).id;
     console.log(`${found ? 'Have' : 'Added'} ${user.role}: ${user.email}`);
   }
   const ORGANIZER = ids.organizer;
