@@ -32,8 +32,8 @@ export function createAuthService({ repository, authSecret, now = Date.now, toke
       if (typeof password !== 'string' || password.length < 8 || password.length > 200) {
         throw new DomainError('VALIDATION', 'password must be 8 to 200 characters');
       }
-      const role = input.role ?? 'attendee';
-      if (!ROLES.includes(role)) throw new DomainError('VALIDATION', `role must be one of ${ROLES.join(', ')}`);
+      // Public registration never accepts a role from the caller.
+      const role = 'attendee';
 
       if (await repository.findUserByEmail(email)) throw new DomainError('EMAIL_TAKEN', 'That email is already registered');
 

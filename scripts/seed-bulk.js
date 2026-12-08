@@ -8,8 +8,8 @@
 import { DATABASE_PATH } from '../src/config.js';
 import { openDatabase } from '../src/db/connection.js';
 import { createSqliteRepository } from '../src/repositories/sqlite.js';
-import { createAuthService } from '../src/services/authService.js';
 import { addBulkEvents } from './lib/bulkEvents.js';
+import { createUser } from './lib/createUser.js';
 
 const COUNT = Number(process.argv[2] ?? 2000);
 if (!Number.isInteger(COUNT) || COUNT < 1 || COUNT > 1_000_000) {
@@ -20,10 +20,9 @@ if (!Number.isInteger(COUNT) || COUNT < 1 || COUNT > 1_000_000) {
 const db = openDatabase(DATABASE_PATH);
 const repository = createSqliteRepository({ db });
 try {
-  const auth = createAuthService({ repository, authSecret: 'seed-script-not-used-for-tokens' });
   const organizer =
     (await repository.findUserByEmail('organizer@demo.test')) ??
-    (await auth.signup({ name: 'Demo Organizer', email: 'organizer@demo.test', password: 'demo-password-1', role: 'organizer' })).user;
+    (await createUser(repository, { name: 'Demo Organizer', email: 'organizer@demo.test', password: 'demo-password-1', role: 'organizer' }));
 
   const startedAt = performance.now();
   const tiers = addBulkEvents(db, organizer.id, COUNT);

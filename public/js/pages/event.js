@@ -3,23 +3,7 @@ import { el, clear, formatMoney, formatDate, formatCountdown } from '../ui.js';
 
 const page = document.querySelector('#page');
 const eventId = new URLSearchParams(location.search).get('id');
-const menuToggle = document.querySelector('#menu-toggle');
-const siteNav = document.querySelector('#site-nav');
 let countdownTimer = null;
-
-function closeMenu() {
-  siteNav.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  siteNav.classList.toggle('is-open', !isOpen);
-});
-siteNav.addEventListener('click', (event) => {
-  if (event.target.closest('a')) closeMenu();
-});
 
 function showError(message) {
   clear(page);
@@ -124,7 +108,8 @@ function showCheckout(event, tier, booking) {
   ]);
 
   // Count down to a fixed time, so a sleeping tab still shows the right number.
-  const holdUntil = new Date(booking.holdUntil).getTime();
+  const serverHoldUntil = Date.parse(booking.holdUntil ?? '');
+  const holdUntil = Number.isFinite(serverHoldUntil) ? serverHoldUntil : Date.now() + 15 * 60 * 1000;
   let expired = false;
   function tick() {
     const seconds = Math.ceil((holdUntil - Date.now()) / 1000);

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My tickets | Event Ticketing</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/siteNav.js"></script>
+    <script type="module" src="/js/pages/tickets.js"></script>
+  </head>
+  <body class="account-page">
+    <header class="site-header">
+      <a class="brand" href="/">Event Ticketing</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="/#events">Browse events</a><a href="/#how-it-works">How it works</a><a href="/#help">Help</a>
+        <div id="account-nav" class="account-nav" aria-live="polite"></div>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span aria-hidden="true">☰</span></button>
+    </header>
+    <main class="account-main">
+      <h1>My tickets</h1>
+      <p id="tickets-status" class="status" role="status" aria-live="polite">Loading your bookings…</p>
+      <ul id="bookings-list" class="booking-list"></ul>
+    </main>
+    <footer class="footer" id="help"><p>Event Ticketing</p></footer>
+  </body>
+</html>

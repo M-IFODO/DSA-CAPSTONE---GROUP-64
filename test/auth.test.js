@@ -98,8 +98,10 @@ for (const [name, makeRepository] of Object.entries({ memory: createMemoryReposi
     }
 
     const account = (name, role, extra = {}) => ({ name, email: `${name}@example.com`, password: 'password-123', role, ...extra });
-    async function signUp(name, role) {
-      const result = await call('POST', '/api/auth/signup', { body: account(name, role) });
+    async function signUp(name, role = 'attendee') {
+      // Privileged test identities come from a signed test token, not public signup.
+      if (role !== 'attendee') return signToken({ sub: `test-${name}`, role }, SECRET);
+      const result = await call('POST', '/api/auth/signup', { body: account(name, 'attendee') });
       assert.equal(result.status, 201);
       return result.body.token;
     }
@@ -134,10 +136,17 @@ for (const [name, makeRepository] of Object.entries({ memory: createMemoryReposi
         assert.ok(!JSON.stringify(result.body).includes('scrypt'));
       });
 
-      it('rejects a short password, a bad email and an unknown role', async () => {
+      it('rejects a short password and a bad email', async () => {
         assertError(await call('POST', '/api/auth/signup', { body: account('ada', 'attendee', { password: 'short' }) }), 400, 'VALIDATION');
         assertError(await call('POST', '/api/auth/signup', { body: account('ada', 'attendee', { email: 'not-an-email' }) }), 400, 'VALIDATION');
-        assertError(await call('POST', '/api/auth/signup', { body: account('ada', 'admin') }), 400, 'VALIDATION');
+      });
+
+      it('ignores organizer and staff roles supplied to public signup', async () => {
+        for (const role of ['organizer', 'staff']) {
+          const result = await call('POST', '/api/auth/signup', { body: account(`user-${role}`, role) });
+          assert.equal(result.status, 201);
+          assert.equal(result.body.user.role, 'attendee');
+        }
       });
 
       it('rejects an email that is already registered, whatever its capital letters', async () => {

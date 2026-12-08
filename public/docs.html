@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Event Ticketing API docs</title>
     <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/siteNav.js"></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="/">Event Ticketing</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Events</a>
-        <a href="/checkin.html">Staff check-in</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="/#events">Browse events</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#help">Help</a>
+        <div id="account-nav" class="account-nav" aria-live="polite"></div>
       </nav>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span aria-hidden="true">☰</span></button>
     </header>
     <main>
       <h1>API documentation</h1>
