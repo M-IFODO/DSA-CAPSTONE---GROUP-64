@@ -114,3 +114,10 @@ Direct pushes to main are not permitted.
 
 Hero photo: "[A musician singing and playing guitar on stage at an outdoor festival]" by [PeopleImages] on Pexels ([http://195.154.178.81/DATA/i_collage/pi/shoots/782675.jpg]).
 Quality increased with an AI upscaling tool.
+
+## How we used AI
+
+We used an AI coding tool to speed up the work and to catch mistakes
+early. It drafted code and documents in small steps. We reviewed and
+tested every draft of code, fixed what was wrong, and rewrote the text in our own
+words. The details for each Build are in docs/ai-log.md.
