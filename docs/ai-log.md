@@ -1,5 +1,14 @@
 # AI log and Build summary for Group- 64
 
+## How we used AI
+
+We used an AI coding tool throughout this project, in small steps, to save
+time and to make our work more accurate. The AI drafted parts of our code
+and parts of our documents, including the first drafts of this log. After
+each draft, we reviewed it, ran it, checked it by hand, fixed what was
+wrong, and rewrote the wording ourselves. The entries below describe what
+we asked, what came back, and what was wrong.
+
 ## Summary
 
 This is our Group 64 event ticketing capstone.
@@ -39,11 +48,14 @@ The author names and handles come from `git shortlog -sne` and the commit record
 9. **2026-12-08 — PR #9, Build 6:** `M-IFODO/build-6`; author shown as M-IFODO.
 10. **2026-12-08 — PR #10, Build 7:** `M-IFODO/build-7`; the author shown as Akasawua Prosper Godspower. 
 
-Enigma and M-IFODO are the same person. I use M-IFODO here, though the older Git history still contains both names. Builds 2 and 8 were merged before I reviewed them. Build 8 assumed Builds 5 and 7 were already present, so many tests failed until those builds were added. The owners of Builds 6 and 7 could not push because of PC problems. All the Builds landed close together, so the history is not one clean step per Build. 
+Enigma and M-IFODO are the same person. We use M-IFODO here, though the older Git history still contains both names. Builds 2 and 8 were merged before we reviewed them. Build 8 assumed Builds 5 and 7 were already present, so many tests failed until those builds were added. The owners of Builds 7 could not push because of PC problems. All the Builds landed close together, so the history is not one clean step per Build. 
 
-## What I checked by hand at the end
+Because the AI produced first drafts, several Builds needed fixes when
+they were merged. Each fix is described in that Build's entry.
 
-I saw the typing effect on the live page after asking for it again. I saw both login and sign-up forms together and asked for a switch; I did not record checking the finished switch. I also saw that the staff page header button was misaligned and asked for it to be lined up. I did not record a final check of that alignment. I did not try a ticket scan in the browser. 
+## What we checked by hand at the end
+
+We saw the typing effect on the live page after asking for it again. We saw both login and sign-up forms together and asked for a switch; we did not record checking the finished switch. We also saw that the staff page header button was misaligned and asked for it to be lined up. We did not record a final check of that alignment. We did not try a ticket scan in the browser. 
 
 ## What is still missing
 
