@@ -14,8 +14,13 @@ const statusEl = document.querySelector('#status');
 const listEl = document.querySelector('#events-list');
 
 function eventCard(event, index) {
-  const lowestPrice = Math.min(...event.tiers.map((tier) => tier.priceCents));
-  const seatsLeft = event.tiers.reduce((total, tier) => total + tier.seatsLeft, 0);
+  const tiers = Array.isArray(event.tiers) ? event.tiers : [];
+  const lowestPrice = Number.isFinite(event.minPriceCents)
+    ? event.minPriceCents
+    : tiers.length ? Math.min(...tiers.map((tier) => tier.priceCents)) : 0;
+  const seatsLeft = Number.isFinite(event.seatsLeft)
+    ? event.seatsLeft
+    : tiers.reduce((total, tier) => total + tier.seatsLeft, 0);
   const soldOut = seatsLeft === 0;
   const band = ['band-blue', 'band-plum', 'band-amber', 'band-teal'][index % 4];
   const article = el('article', { class: `event-card${soldOut ? ' is-sold-out' : ''}` });
