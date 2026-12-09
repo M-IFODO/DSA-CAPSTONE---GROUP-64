@@ -2,8 +2,9 @@
 
 ## Project Overview
 
-This repository contains the original implementation of the Group 64 Capstone Project.
-The project will be developed collaboratively by six group members using the nine-build milestone structure provided by the programme.
+This repository contains the Group 64 implementation of the DSA capstone
+project, an event ticketing and booking platform built over nine Builds by
+six group members.
 
 ## Development Approach
 
@@ -45,7 +46,7 @@ The website connects to the real API and has sign-in, attendee tickets and organ
 
 ### Build 8: Refunds and waitlists
 
-The API applies the timed refund policy, releases seats safely, creates timed waitlist offers and expires unpaid bookings. The website can preview a refund, join a sold-out tier's waitlist, view offers and accept one.
+The API applies the timed refund policy, releases seats safely, creates timed waitlist offers and expires unpaid bookings. The website previews refunds, but does not yet show a Join waitlist button on sold-out tiers or waitlist offers with an Accept button; the API supports those waitlist features.
 
 ### Build 9: Check-in and security
 
@@ -68,13 +69,16 @@ npm.cmd start
 ```
 
 `AUTH_SECRET` signs login tokens; `TICKET_SECRET` is separate and is used for ticket tokens. Keep the values private and out of Git; `.env` is ignored. The `npm start` command uses environment variables from that PowerShell window and does not load `.env` by itself. Open `http://localhost:3000` after the server starts.
+
 Run tests with `npm test` (Windows PowerShell: `npm.cmd test`).
+
 To seed an empty database with the four sample events, stop the server and run `node scripts/seed.js 0`; it will not add those events if the database already contains events.
+
 Run the last-seat demonstration with `node scripts/oversell-demo.js`.
 
 ## Use the API directly
 
-Yes. The browser is one client of the API; you can also call the endpoints with `curl.exe`, Postman or another HTTP client. `GET /api/events` is public and returns an `events` list with paging details.
+The browser is one client of the API; you can also call the endpoints with `curl.exe`, Postman or another HTTP client. `GET /api/events` is public and returns an `events` list with paging details.
 
 To book directly, first sign up or log in as an attendee and copy the bearer token from the response. Get a `tierId` from an event, then use:
 
@@ -112,8 +116,17 @@ Direct pushes to main are not permitted.
 
 ## Hero Photo Credit
 
-Hero photo: "[A musician singing and playing guitar on stage at an outdoor festival]" by [PeopleImages] on Pexels ([http://195.154.178.81/DATA/i_collage/pi/shoots/782675.jpg]).
+Hero photo: "Music Festival, Stage - Performance Space, Outdoors, Day, Crowd of People" by PeoplesImage on iStock ([photo page](https://www.istockphoto.com/photo/put-your-hands-together-gm510012671-46778076?utm_source=pexels&utm_medium=affiliate&utm_campaign=sponsored_photo&utm_content=srp_inline_media&utm_term=music%20festival%2C%20stage%20-%20performance%20space%2C%20outdoors%2C%20day%2C%20crowd%20of%20people)).
 Quality increased with an AI upscaling tool.
+
+## Contributors
+
+- Ifeanyi Njoku: Build 1
+- Davidson Orji: Build 2
+- Joy Ebube Iwedike: Build 4
+- Akasawua Prosper Godspower: Build 7
+- Edekere Peculiar Oluwadarasimi: Build 8
+- M. IFODO (team lead): Builds 3, 5, 6 and 9, and merging all Builds
 
 ## How we used AI
 
